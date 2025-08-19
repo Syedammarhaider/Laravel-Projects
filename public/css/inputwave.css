@@ -1,0 +1,208 @@
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body styling with gradient background */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e1e2f, #3a1a6a, #ff00ff, #00f0ff);
+  background-size: 400% 400%;
+  animation: gradientFlow 10s ease infinite;
+  overflow: hidden;
+}
+
+/* Gradient flow animation */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container styling */
+.container {
+  position: relative;
+  width: 400px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+  padding: 40px;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Float animation for container */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Heading styling */
+.container h1 {
+  text-align: center;
+  color: #fff;
+  font-size: 2.5rem;
+  text-shadow: 0 0 20px #00f0ff;
+  animation: neonBlink 2s infinite alternate;
+}
+
+/* Neon blink animation */
+@keyframes neonBlink {
+  0% { opacity: 0.8; text-shadow: 0 0 10px #ff6f61; }
+  100% { opacity: 1; text-shadow: 0 0 30px #00f0ff; }
+}
+
+/* Form control styling */
+.form-control {
+  position: relative;
+  margin: 50px 0;
+}
+
+.form-control input {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #fff;
+  color: #fff;
+  font-size: 1.2rem;
+  outline: none;
+  transition: all 0.5s ease;
+}
+
+.form-control input:focus,
+.form-control input:valid {
+  border-bottom-color: #00f0ff;
+}
+
+.form-control label {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 1.2rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.form-control input:focus ~ label,
+.form-control input:valid ~ label {
+  top: -20px;
+  font-size: 0.9rem;
+  color: #00f0ff;
+}
+
+/* Wave animation on focus */
+.form-control input:focus {
+  animation: waveEffect 1.5s infinite;
+  box-shadow: 0 0 20px #00f0ff;
+}
+
+@keyframes waveEffect {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05) translateY(-5px); }
+  100% { transform: scale(1); }
+}
+
+/* Button styling */
+.btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(45deg, #ff6f61, #00f0ff);
+  border: none;
+  border-radius: 25px;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px #00f0ff;
+}
+
+/* Text link styling */
+.text {
+  text-align: center;
+  color: #fff;
+  margin-top: 20px;
+}
+
+.text a {
+  color: #00f0ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.text a:hover {
+  color: #ff6f61;
+  text-shadow: 0 0 10px #ff6f61;
+}
+
+/* Additional animations for attractiveness */
+.inputwave-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.inputwave-container::before {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #ff6f61, transparent 70%);
+  border-radius: 50%;
+  animation: orbit 15s linear infinite;
+  top: -100px;
+  left: -100px;
+}
+
+.inputwave-container::after {
+  content: '';
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #00f0ff, transparent 70%);
+  border-radius: 50%;
+  animation: orbit 20s linear infinite reverse;
+  bottom: -100px;
+  right: -100px;
+}
+
+@keyframes orbit {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50%, 50%) rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .container {
+      width: 90%;
+      padding: 20px;
+  }
+
+  .container h1 {
+      font-size: 1.8rem;
+  }
+
+  .form-control input,
+  .btn {
+      font-size: 1rem;
+      padding: 10px;
+  }
+}

@@ -1,0 +1,269 @@
+/* Alarm Container Styling */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000; /* optional, just to see centering clearly */
+}
+
+.alarm-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e1e2f, #3a1a6a, #ff00ff, #00f0ff);
+  background-size: 1200% 1200%;
+  animation: gradientFlow 10s ease infinite;
+  padding: clamp(2vw, 5vw, 8vw);
+  overflow: hidden;
+  border-radius: 10px;
+  min-height: 10vh;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Heading Styling */
+.alarm-container h1 {
+  font-size: clamp(1.5rem, 5vw, 3.5rem);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 clamp(0.5vw, 1vw, 1.5vw) #00f0ff, 0 0 clamp(0.3vw, 0.5vw, 0.8vw) #ff6f61;
+  animation: neonPulse 2s infinite alternate;
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+@keyframes neonPulse {
+  0% { text-shadow: 0 0 clamp(0.5vw, 1vw, 1.5vw) #ff6f61, 0 0 clamp(1vw, 2vw, 3vw) #00f0ff; }
+  100% { text-shadow: 0 0 clamp(1vw, 2vw, 3vw) #00f0ff, 0 0 clamp(1.5vw, 3vw, 4.5vw) #ff00ff; }
+}
+
+/* Alarm Setter Styling */
+.alarm-setter {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: clamp(0.8rem, 1.5vw, 1.2rem);
+  box-shadow: 0 0 clamp(1vw, 2vw, 3vw) rgba(0, 240, 255, 0.3);
+  animation: float 4s ease-in-out infinite;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.2rem);
+  width: 100%;
+  max-width: clamp(16rem, 70vw, 25rem);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(clamp(-1vw, -2vw, -3vw)); }
+}
+
+/* Time Input Styling */
+.alarm-setter input[type="time"] {
+  padding: clamp(0.4rem, 1.2vw, 0.8rem);
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  border: none;
+  border-radius: clamp(0.4rem, 0.8vw, 0.6rem);
+  background: #fff;
+  color: #1e1e2f;
+  width: 100%;
+  max-width: clamp(10rem, 35vw, 13rem);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.alarm-setter input[type="time"]:focus {
+  transform: scale(1.05);
+  box-shadow: 0 0 clamp(0.8vw, 1.5vw, 2vw) #00f0ff;
+  outline: none;
+}
+
+/* Button Styling */
+.alarm-setter button {
+  padding: clamp(0.6rem, 1.5vw, 1rem) clamp(1.2rem, 3vw, 2rem);
+  font-size: clamp(0.8rem, 1.8vw, 1.1rem);
+  background: linear-gradient(45deg, #ff6f61, #00f0ff);
+  border: none;
+  border-radius: clamp(0.8rem, 2vw, 1.2rem);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: clamp(0.04rem, 0.08vw, 0.08rem);
+}
+
+.alarm-setter button:hover {
+  transform: translateY(clamp(-0.3vw, -0.5vw, -0.8vw)) scale(1.1);
+  box-shadow: 0 clamp(0.5vw, 1vw, 1.5vw) clamp(1vw, 2vw, 3vw) rgba(0, 240, 255, 0.5);
+}
+
+/* Alarm Message Styling */
+.alarm-message {
+  font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+  color: #fff;
+  text-align: center;
+  margin-top: clamp(0.8rem, 2vw, 1.2rem);
+  padding: clamp(0.4rem, 1.2vw, 0.8rem) clamp(0.8rem, 2vw, 1.2rem);
+  background: rgba(255, 0, 255, 0.2);
+  border-radius: clamp(0.4rem, 0.8vw, 0.6rem);
+  animation: fadeIn 1s ease-in-out;
+  text-shadow: 0 0 clamp(0.5vw, 1vw, 1.5vw) #ff00ff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Alarm Sound Visualization */
+.alarm-container.active::after {
+  content: '';
+  position: absolute;
+  width: clamp(8rem, 20vw, 12rem);
+  height: clamp(8rem, 20vw, 12rem);
+  background: radial-gradient(circle, #ff6f61, transparent 70%);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  animation: pulse 1.5s infinite;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  opacity: 0.7;
+}
+
+@keyframes pulse {
+  0% { transform: translate(-50%, -50%) scale(0); }
+  50% { transform: translate(-50%, -50%) scale(1); }
+  100% { transform: translate(-50%, -50%) scale(0); }
+}
+
+/* Menu Toggle Styling */
+.menu-toggle {
+  position: fixed;
+  top: clamp(10px, 2vw, 15px);
+  left: clamp(10px, 2vw, 15px);
+  z-index: 9999;
+  background: linear-gradient(45deg, #ff6f61, #00f0ff);
+  border: none;
+  color: white;
+  width: clamp(40px, 10vw, 50px);
+  height: clamp(40px, 10vw, 50px);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-toggle i {
+  color: white;
+}
+
+/* Ensure header and nav-bar don't overlap toggle */
+#header, .nav-bar, .nav-list {
+  z-index: 1;
+}
+
+/* Ensure content is visible */
+.main-content {
+  z-index: 1;
+  position: relative;
+}
+
+/* Media Queries for Smaller Screens */
+@media (max-width: 768px) {
+  .alarm-container {
+    padding: clamp(1.5vw, 3vw, 5vw);
+  }
+
+  .alarm-container h1 {
+    font-size: clamp(1.2rem, 4vw, 2.5rem);
+    margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+  }
+
+  .alarm-setter {
+    padding: clamp(0.8rem, 2vw, 1.8rem);
+    max-width: clamp(14rem, 85vw, 22rem);
+  }
+
+  .alarm-setter input[type="time"] {
+    max-width: clamp(8rem, 45vw, 11rem);
+    font-size: clamp(0.8rem, 1.8vw, 1.1rem);
+  }
+
+  .alarm-setter button {
+    padding: clamp(0.5rem, 1.2vw, 0.8rem) clamp(1rem, 2.5vw, 1.8rem);
+    font-size: clamp(0.7rem, 1.5vw, 1rem);
+  }
+
+  .alarm-message {
+    font-size: clamp(0.8rem, 2vw, 1.1rem);
+    margin-top: clamp(0.6rem, 1.5vw, 1rem);
+  }
+
+  .alarm-container.active::after {
+    width: clamp(6rem, 18vw, 10rem);
+    height: clamp(6rem, 18vw, 10rem);
+  }
+
+  .menu-toggle {
+    top: clamp(8px, 1.5vw, 12px);
+    left: clamp(8px, 1.5vw, 12px);
+    width: clamp(35px, 8vw, 45px);
+    height: clamp(35px, 8vw, 45px);
+    font-size: clamp(0.9rem, 2vw, 1.3rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .alarm-container {
+    padding: clamp(1vw, 2vw, 3vw);
+  }
+
+  .alarm-container h1 {
+    font-size: clamp(1rem, 3.5vw, 2rem);
+    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+  }
+
+  .alarm-setter {
+    padding: clamp(0.6rem, 1.5vw, 1.2rem);
+    max-width: 95vw;
+  }
+
+  .alarm-setter input[type="time"] {
+    font-size: clamp(0.7rem, 1.5vw, 0.9rem);
+    max-width: 100%;
+  }
+
+  .alarm-setter button {
+    font-size: clamp(0.6rem, 1.3vw, 0.8rem);
+    padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.6rem, 1.5vw, 1.2rem);
+  }
+
+  .alarm-message {
+    font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+    margin-top: clamp(0.4rem, 1vw, 0.8rem);
+  }
+
+  .alarm-container.active::after {
+    width: clamp(4rem, 15vw, 6rem);
+    height: clamp(4rem, 15vw, 6rem);
+  }
+
+  .menu-toggle {
+    top: clamp(5px, 1vw, 10px);
+    left: clamp(5px, 1vw, 10px);
+    width: clamp(30px, 7vw, 40px);
+    height: clamp(30px, 7vw, 40px);
+    font-size: clamp(0.8rem, 1.8vw, 1.1rem);
+  }
+}
